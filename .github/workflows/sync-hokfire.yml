@@ -1,0 +1,36 @@
+name: Sync HOKFIRE Full Data & Max-HD Icons
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests pillow
+
+      - name: Run HOKFIRE Full Sync
+        run: python scripts/sync_hokfire.py
+
+      - name: Upload Sync Bundle (master_hok.json + HD Icons + Report)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hokfire-sync-bundle
+          path: hokfire_sync_output/
+          retention-days: 14
